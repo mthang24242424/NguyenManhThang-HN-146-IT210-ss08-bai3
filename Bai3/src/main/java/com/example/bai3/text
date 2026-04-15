@@ -1,0 +1,30 @@
+Phần 1 – Phân tích I/O và Thiết kế giải pháp
+Input:
+
+Trường withdrawAmount (kiểu Long hoặc Integer) được gửi từ client qua API.
+
+Có thể nhận giá trị null, âm, hoặc số không hợp lệ (ví dụ 55.000).
+
+Output:
+
+Nếu hợp lệ → cho phép tiếp tục xử lý (gọi Service rút tiền).
+
+Nếu không hợp lệ → trả về lỗi validation (HTTP 400) kèm thông báo rõ ràng cho người dùng.
+
+Giải pháp:
+
+Tạo Custom Annotation: @MultipleOfTenThousand.
+
+Tách logic kiểm tra ra khỏi Controller, đặt trong ConstraintValidator.
+
+Kết hợp với @Min(50000) để đảm bảo số tiền ≥ 50.000.
+
+Validator sẽ kiểm tra:
+
+Nếu null → trả về false (không hợp lệ).
+
+Nếu < 0 → trả về false.
+
+Nếu không chia hết cho 10.000 → trả về false.
+
+Ngược lại → hợp lệ.
